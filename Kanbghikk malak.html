@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I'm sorry Malak 💕</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Amiri for classical poetry + Poppins for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom typography & smooth animations */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #ffd1e1 45%, #fbcfe8 100%);
+      overflow-x: hidden;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .font-english {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-poetry {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Floating background hearts */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    /* Gentle pulse for main CTA button */
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.45);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.65);
+      }
+    }
+
+    .btn-pulse {
+      animation: softPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Smooth pop-in transition for Page 2 */
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-reveal {
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Speech bubble pop animation */
+    @keyframes popBubble {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.08);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .bubble-pop {
+      animation: popBubble 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Confetti / Heart burst particles */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease-out;
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center p-4">
+
+  <!-- Ambient Floating Hearts Container -->
+  <div id="ambient-hearts" aria-hidden="true"></div>
+
+  <!-- ==================== PAGE 1: APOLOGY & EVADING BUTTON ==================== -->
+  <main id="page-1" class="relative z-10 w-full max-w-md mx-auto">
+    <div class="bg-white/85 backdrop-blur-md border-2 border-pink-200/80 rounded-3xl p-7 sm:p-8 shadow-2xl shadow-pink-300/40 text-center relative overflow-visible">
+      
+      <!-- Cute Top Badge -->
+      <div class="inline-flex items-center gap-1.5 bg-pink-100 text-pink-600 text-xs font-bold px-4 py-1.5 rounded-full mb-4 border border-pink-200">
+        <span>إلى ملاك</span>
+        <span>✨</span>
+      </div>
+
+      <!-- Cute Animated Heart / Bear SVG -->
+      <div class="w-20 h-20 mx-auto mb-3 bg-gradient-to-tr from-pink-200 to-rose-100 rounded-full flex items-center justify-center shadow-inner border border-pink-200">
+        <svg class="w-11 h-11 text-rose-500 animate-bounce" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <!-- Prominent English Heading -->
+      <h1 class="font-english text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 tracking-tight mb-2" dir="ltr">
+        I'm sorry
+      </h1>
+
+      <!-- Cute Darija Subtext for Malak -->
+      <p class="text-gray-700 text-base sm:text-lg font-semibold leading-relaxed mb-5">
+        ملاك، عارف راسي زعلتك ولكن والله ما نقدر نخليك مقلّقة منّي... 🥺💗
+      </p>
+
+      <!-- Dynamic Speech Bubble / Toast for Evading Button -->
+      <div class="min-h-[48px] flex items-center justify-center mb-5">
+        <div id="tease-bubble" class="hidden bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-sm">
+          <!-- Dynamic text injected here -->
+        </div>
+      </div>
+
+      <!-- Buttons Area -->
+      <div class="flex flex-col gap-3.5 items-center justify-center">
+        <!-- Button 1: Positive / Continue -->
+        <button
+          id="btn-continue"
+          type="button"
+          class="btn-pulse w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 active:scale-95 text-white font-bold text-base sm:text-lg transition-all cursor-pointer shadow-lg">
+          كمّلي خلّينا نشوفو 💕
+        </button>
+
+        <!-- Button 2: Playful / Evading Button (Initial placeholder slot) -->
+        <div id="evade-placeholder" class="w-full h-[52px] flex items-center justify-center">
+          <button
+            id="btn-evade"
+            type="button"
+            class="w-full py-3 px-6 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 border border-pink-300 font-bold text-base transition-colors cursor-pointer select-none">
+            بعديني 😒
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 2: POETRY & LOVE MESSAGE ==================== -->
+  <section id="page-2" class="hidden relative z-10 w-full max-w-lg mx-auto my-4">
+    <div class="animate-reveal bg-white/90 backdrop-blur-md border-2 border-pink-200 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-pink-300/40 text-center">
+      
+      <!-- Top Decorative Header -->
+      <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-100 to-rose-100 text-rose-600 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4 border border-pink-200">
+        <span>💖</span>
+        <span>لأغلى إنسانة فحياتي</span>
+        <span>💖</span>
+      </div>
+
+      <!-- Main Personalized Title -->
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-600 leading-snug mb-3">
+        كنبغيك ألهبيلة ديالي وكنحبك بزاف 💕
+      </h2>
+
+      <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+        يا <span class="font-bold text-rose-500">ملاك</span>، حتى فاش كنتخاصمو كيبقى الشوق ديالك غالب على كلشي، وهاد الأبيات كتعبّر على شحال بلاصتك كبيرة فقلبي:
+      </p>
+
+      <!-- Poetry Cards Container -->
+      <div class="space-y-4 text-right mb-6">
+        
+        <!-- Verse 1: Qays ibn al-Mulawwah -->
+        <div class="bg-gradient-to-br from-pink-50 to-rose-50/70 border border-pink-200/80 rounded-2xl p-4 sm:p-5 shadow-sm relative">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-rose-500 bg-white px-3 py-1 rounded-full border border-pink-100 shadow-2xs">
+              قيس بن الملوح
+            </span>
+            <span class="text-pink-400 text-sm">🌸</span>
+          </div>
+          <p class="font-poetry text-lg sm:text-xl text-gray-800 leading-loose text-center">
+            أَمُرُّ عَلى الدِّيارِ دِيارِ لَيلى<br />
+            أُقَبِّلُ ذا الجِدارَ وَذا الجِدارا<br />
+            وَما حُبُّ الدِّيارِ شَغَفنَ قَلبي<br />
+            وَلَكِن حُبُّ مَن سَكَنَ الدِّيارا
+          </p>
+        </div>
+
+        <!-- Verse 2: Al-Mutanabbi (Love at sight) -->
+        <div class="bg-gradient-to-br from-pink-50 to-rose-50/70 border border-pink-200/80 rounded-2xl p-4 sm:p-5 shadow-sm relative">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-rose-500 bg-white px-3 py-1 rounded-full border border-pink-100 shadow-2xs">
+              المتنبي
+            </span>
+            <span class="text-pink-400 text-sm">✨</span>
+          </div>
+          <p class="font-poetry text-lg sm:text-xl text-gray-800 leading-loose text-center">
+            وَما كُنتُ مِمَّن يَدخُلُ العِشقُ قَلبَهُ<br />
+            وَلَكِنَّ مَن يُبصِر جُفونَكِ يَعشَقِ
+          </p>
+        </div>
+
+        <!-- Verse 3: Al-Mutanabbi (Longing & gentle reproach) -->
+        <div class="bg-gradient-to-br from-pink-50 to-rose-50/70 border border-pink-200/80 rounded-2xl p-4 sm:p-5 shadow-sm relative">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-rose-500 bg-white px-3 py-1 rounded-full border border-pink-100 shadow-2xs">
+              المتنبي — في الشوق والعتاب
+            </span>
+            <span class="text-pink-400 text-sm">💗</span>
+          </div>
+          <p class="font-poetry text-lg sm:text-xl text-gray-800 leading-loose text-center">
+            لَكَ يا مَنازِلُ في القُلوبِ مَنازِلُ<br />
+            أَقفَرتِ أَنتِ وَهُنَّ مِنكِ أَواهِلُ
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Sweet Closing Heart Burst Button -->
+      <div class="pt-2">
+        <button
+          id="btn-forgive"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:from-rose-600 hover:to-pink-600 active:scale-95 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-300/60 transition-all cursor-pointer">
+          صافي تصالحنا؟ 💕
+        </button>
+        <p id="forgive-reply" class="hidden mt-3 text-rose-600 font-bold text-sm sm:text-base animate-bounce">
+          يخليك ليا يا أحلى ملاك فالدنيا! 🥰❤️
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /**
+     * 1. Ambient Floating Background Hearts
+     * Creates subtle floating hearts in the background for a soft aesthetic.
+     */
+    (function initAmbientHearts() {
+      const container = document.getElementById('ambient-hearts');
+      const emojis = ['💕', '💖', '💗', '🌸', '✨', '💓'];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-heart';
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = `${Math.random() * 95}%`;
+        span.style.fontSize = `${14 + Math.random() * 16}px`;
+        span.style.animationDuration = `${8 + Math.random() * 9}s`;
+        span.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(span);
+      }
+    })();
+
+    /**
+     * 2. Playful Evading Button ("بعديني") Logic
+     * Moves strictly inside safe viewport bounds on touch/click/hover
+     * and displays sequential witty Darija messages.
+     */
+    const btnEvade = document.getElementById('btn-evade');
+    const teaseBubble = document.getElementById('tease-bubble');
+    const btnContinue = document.getElementById('btn-continue');
+    const page1 = document.getElementById('page-1');
+    const page2 = document.getElementById('page-2');
+
+    let evadeAttempts = 0;
+    let isDetached = false;
+
+    const firstMessages = [
+      "شوف تشوف! 🙄",
+      "سيري لهيه! 😂",
+      "واش راكي متأكدة؟ 🤨",
+      "والله ما نخلّيك توطاي عليها! 🏃‍♀️💨"
+    ];
+
+    const extraMessages = [
+      "غير وطاي على كمّلي أحسن ليك 😌",
+      "ماتعصبيش راسك راكي عزيزة 💖",
+      "صافي بركا من العناد 😂",
+      "هاد البوطونة عندها جناوح 🕊️😂",
+      "حاولي مرة أخرى يا ملاك 😜💕"
+    ];
+
+    function updateTeaseMessage() {
+      let msg = "";
+      if (evadeAttempts <= firstMessages.length) {
+        msg = firstMessages[evadeAttempts - 1];
+      } else {
+        const extraIndex = (evadeAttempts - firstMessages.length - 1) % extraMessages.length;
+        msg = extraMessages[extraIndex];
+      }
+
+      teaseBubble.textContent = msg;
+      teaseBubble.classList.remove('hidden');
+      // Retrigger pop animation
+      teaseBubble.classList.remove('bubble-pop');
+      void teaseBubble.offsetWidth;
+      teaseBubble.classList.add('bubble-pop');
+    }
+
+    function moveEvadeButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      evadeAttempts++;
+      updateTeaseMessage();
+
+      // Detach button to fixed positioning on first interaction so it can roam safely across viewport
+      if (!isDetached) {
+        const rect = btnEvade.getBoundingClientRect();
+        btnEvade.style.width = `${Math.min(rect.width, 190)}px`;
+        btnEvade.style.position = 'fixed';
+        btnEvade.style.zIndex = '40';
+        btnEvade.style.transition = 'left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        document.body.appendChild(btnEvade);
+        isDetached = true;
+      }
+
+      // Calculate strict safe viewport boundaries for mobile screens
+      const padding = 20;
+      const btnWidth = btnEvade.offsetWidth || 160;
+      const btnHeight = btnEvade.offsetHeight || 48;
+
+      const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+      // Avoid overlapping the center of the "Continue" button
+      const continueRect = btnContinue.getBoundingClientRect();
+      let randomX, randomY;
+      let tries = 0;
+
+      do {
+        randomX = padding + Math.random() * (maxX - padding);
+        randomY = padding + Math.random() * (maxY - padding);
+        tries++;
+      } while (
+        tries < 12 &&
+        randomX < continueRect.right + 10 &&
+        randomX + btnWidth > continueRect.left - 10 &&
+        randomY < continueRect.bottom + 10 &&
+        randomY + btnHeight > continueRect.top - 10
+      );
+
+      btnEvade.style.left = `${randomX}px`;
+      btnEvade.style.top = `${randomY}px`;
+    }
+
+    // Trigger evasion on mobile touchstart, click, and desktop mouseenter
+    btnEvade.addEventListener('touchstart', moveEvadeButton, { passive: false });
+    btnEvade.addEventListener('click', moveEvadeButton);
+    btnEvade.addEventListener('mouseenter', () => {
+      // Only trigger on hover for non-touch pointer devices
+      if (window.matchMedia('(hover: hover)').matches) {
+        moveEvadeButton();
+      }
+    });
+
+    /**
+     * 3. Celebratory Heart Burst Effect
+     */
+    function triggerHeartBurst(originX, originY, count = 28) {
+      const hearts = ['❤️', '💖', '💕', '💗', '💓', '🌸', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+        el.textContent = hearts[i % hearts.length];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.fontSize = `${16 + Math.random() * 18}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 150;
+        const destX = Math.cos(angle) * distance;
+        const destY = Math.sin(angle) * distance - 40;
+
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${destX}px, ${destY}px) scale(${0.8 + Math.random() * 0.7}) rotate(${Math.random() * 360}deg)`;
+          el.style.opacity = '0';
+        });
+
+        setTimeout(() => el.remove(), 1050);
+      }
+    }
+
+    /**
+     * 4. Transition from Page 1 to Page 2
+     */
+    btnContinue.addEventListener('click', (e) => {
+      const rect = btnContinue.getBoundingClientRect();
+      triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+
+      // Hide evading button if it was detached to body
+      if (btnEvade) {
+        btnEvade.style.display = 'none';
+      }
+
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /**
+     * 5. Final Forgiveness Heart Burst Interaction
+     */
+    const btnForgive = document.getElementById('btn-forgive');
+    const forgiveReply = document.getElementById('forgive-reply');
+
+    btnForgive.addEventListener('click', () => {
+      const rect = btnForgive.getBoundingClientRect();
+      triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+      btnForgive.textContent = "أحلى صلح فالعالم 💕✨";
+      forgiveReply.classList.remove('hidden');
+    });
+
+    // Ensure detached button stays in viewport if screen rotates/resizes
+    window.addEventListener('resize', () => {
+      if (isDetached && btnEvade.style.display !== 'none') {
+        const padding = 16;
+        const maxX = Math.max(padding, window.innerWidth - btnEvade.offsetWidth - padding);
+        const maxY = Math.max(padding, window.innerHeight - btnEvade.offsetHeight - padding);
+        const currentLeft = parseFloat(btnEvade.style.left) || padding;
+        const currentTop = parseFloat(btnEvade.style.top) || padding;
+        btnEvade.style.left = `${Math.min(currentLeft, maxX)}px`;
+        btnEvade.style.top = `${Math.min(currentTop, maxY)}px`;
+      }
+    });
+  </script>
+</body>
+</html>
